@@ -1,0 +1,160 @@
+---
+title: "Practice · From an i.i.d. model to a maximum likelihood estimate"
+format:
+  html:
+    html-math-method: mathml
+    css: probability-notes.css
+---
+
+[From Sampling to Testing](flour-fill-inference.qmd) · [Assignments](../assignments.qmd)
+
+The goal is to start with a model for one observation and use an
+independent sample to estimate one unknown parameter. The examples and
+measurements below are hypothetical.
+
+## The four steps
+
+| Step | What to write |
+|---|---|
+| 1. Joint distribution | Start with the one-observation density or probability mass function and its support. Independence gives $f_\theta(x_1,\ldots,x_n)=\prod_{i=1}^n f_\theta(x_i)$. |
+| 2. Likelihood | Fix the observed values and write $L(\theta;x)=\prod_{i=1}^n f_\theta(x_i)$ as a function of the candidate parameter $\theta$. State the allowed parameter values. |
+| 3. Optimize | Take logs where the likelihood is positive, differentiate with respect to the parameter, and solve the score equation. |
+| 4. Check and report | Verify the maximum over the parameter space. Give the estimator as a function of the sample and calculate its observed value. |
+
+The joint density and likelihood use the same formula here. In the joint
+density the observations vary with the parameter fixed. In the likelihood
+the observations are fixed and the parameter varies.
+
+## Worked example · Mean diameter of machined shafts
+
+A machinist measures the diameters of three randomly sampled shafts from
+a stable run. The readings are $19.8, 20.1, 20.4$ mm. What mean diameter
+best fits these readings under an i.i.d. normal model with known standard
+deviation $\sigma=0.3$ mm?
+
+### 1. Write the joint density
+
+Let $X_i$ be the diameter of shaft $i$. The candidate population mean
+is $m\in\mathbb R$, and $X_i\sim N(m,0.3^2)$. For any
+$(x_1,x_2,x_3)\in\mathbb R^3$, independence gives
+
+$$
+f_m(x_1,x_2,x_3)
+ =\prod_{i=1}^3 \frac{1}{\sqrt{2\pi}(0.3)}
+   \exp\!\left[-\frac{(x_i-m)^2}{2(0.3)^2}\right]
+ =C\exp\!\left[-\frac{\sum_{i=1}^3(x_i-m)^2}{0.18}\right],
+\qquad C=(2\pi\cdot0.09)^{-3/2}.
+$$
+
+### 2. Fix the data and write the likelihood
+
+$$
+L(m;x)=C\exp\!\left[
+-\frac{(19.8-m)^2+(20.1-m)^2+(20.4-m)^2}{0.18}
+\right],\qquad m\in\mathbb R .
+$$
+
+### 3. Differentiate the log-likelihood
+
+For a general sample of size $n$ with this known spread,
+
+$$
+\ell(m)=\log L(m;x)
+ =-\frac n2\log(2\pi\sigma^2)
+   -\frac{\sum_{i=1}^n(x_i-m)^2}{2\sigma^2},
+\qquad
+\ell'(m)=\frac{\sum_i x_i-nm}{\sigma^2}.
+$$
+
+Setting $\ell'(m)=0$ gives $m=n^{-1}\sum_i x_i=\bar x$.
+
+### 4. Verify the maximum and report the estimate
+
+The second derivative is $\ell''(m)=-n/\sigma^2<0$ throughout the
+parameter space. The stationary point is the unique global maximum.
+The estimator is $\hat\mu=\bar X$. The observed estimate is
+$(19.8+20.1+20.4)/3=20.1$ mm.
+
+## Worked example · Mean number of fabric defects
+
+A mill inspects four equal lengths of fabric and observes $0,1,2,1$
+defects. Assume the counts are i.i.d. Poisson with mean $\lambda>0$
+defects per inspected length. Estimate $\lambda$.
+
+1. **Joint PMF.** For $x_i\in\{0,1,2,\ldots\}$, the one-length PMF
+   is $e^{-\lambda}\lambda^{x_i}/x_i!$. Independence gives
+   $$
+   f_\lambda(x_1,\ldots,x_n)
+   =\frac{e^{-n\lambda}\lambda^{\sum_i x_i}}{\prod_i x_i!}.
+   $$
+2. **Likelihood.** For these data, $\sum_i x_i=4$ and
+   $\prod_i x_i!=0!1!2!1!=2$. Hence
+   $$
+   L(\lambda;x)=\tfrac12 e^{-4\lambda}\lambda^4,\qquad \lambda>0.
+   $$
+3. **Optimize.** The score is
+   $$
+   \ell'(\lambda)=\frac{\sum_i x_i}{\lambda}-n.
+   $$
+   For a positive total count, setting the score to zero gives
+   $\hat\lambda=n^{-1}\sum_i x_i$.
+4. **Check and report.** For these observations,
+   $\ell''(\lambda)=-4/\lambda^2<0$ for every $\lambda>0$.
+   The unique maximum is at $4/4=1$ defect per inspected length.
+
+## Worked example · Upper endpoint of a calibration setting
+
+A calibration rig draws a delay independently on each run. Its controller
+is modeled as uniform between zero and an unknown upper setting
+$\theta>0$. The observed delays are $2,5,3$ seconds. Estimate
+$\theta$. In this model the candidate parameter changes the support.
+
+1. **Joint density.** The one-run density is $1/\theta$ on
+   $0\le x\le\theta$ and zero elsewhere. Independence gives
+   $$
+   f_\theta(x_1,\ldots,x_n)=
+   \begin{cases}
+   \theta^{-n}, & 0\le x_i\le\theta \text{ for every }i,\\
+   0, & \text{otherwise}.
+   \end{cases}
+   $$
+2. **Likelihood.** The observation $5$ rules out every setting below
+   $5$. Thus $L(\theta;x)=0$ for $0<\theta<5$ and
+   $L(\theta;x)=\theta^{-3}$ for $\theta\ge 5$.
+3. **Optimize.** On the feasible region $\theta\ge5$,
+   the log-likelihood is $-3\log\theta$. Its derivative is
+   $-3/\theta<0$, so the likelihood decreases as $\theta$ increases.
+4. **Check and report.** The maximum is at the smallest feasible
+   $\theta$. The estimator is $\max_i X_i$, and the estimate is
+   $5$ seconds. The support determines the maximizer in this example.
+
+## Independent practice
+
+### 1. Mean fill volume
+
+An operator audits four bottles from a stable filling line and obtains
+$248,250,251,253$ mL. Assume independent normal measurements with an
+unknown mean $\mu$ and known standard deviation $2$ mL.
+
+1. Write the joint density for $n$ readings under the model and state its support.
+2. Substitute the four readings into the likelihood. Which quantity can vary?
+3. Differentiate the log-likelihood for a general sample and solve for $\mu$.
+4. Verify the global maximum. Report the estimator and the numerical estimate with units.
+
+### 2. Mean time between stops
+
+A production engineer records $2,3,5,6$ hours between stops. For this
+exercise, assume the times are independent and share the exponential
+density $f_\theta(x)=\theta^{-1}\exp(-x/\theta)$ for $x\ge 0$, and
+zero otherwise. The unknown mean time is $\theta>0$.
+
+1. Write the joint density for $n$ observations, including the region
+   where it is zero.
+2. Use the four readings to write the likelihood and then its logarithm
+   as functions of $\theta>0$.
+3. Differentiate. Write the resulting derivative with a common denominator
+   of $\theta^2$ and find the stationary point for a general sample with
+   positive total time.
+4. Use the sign of the derivative on each side of the stationary point
+   to check the global maximum. Report the estimator and the numerical
+   estimate with units.

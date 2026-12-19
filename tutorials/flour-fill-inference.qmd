@@ -10,6 +10,8 @@ format:
 
 ## Materials
 
+[Likelihood practice](likelihood-practice.qmd) covers writing the joint density and maximizing the likelihood for an i.i.d. sample.
+
 [Read the notebook online](../materials/flour-fill-inference/from-sampling-to-testing.html) · <a href="../materials/flour-fill-inference/from-sampling-to-testing.ipynb" download data-noresolveinput="true">Download the Jupyter notebook</a>
 
 ## 1. Has the filling line drifted?

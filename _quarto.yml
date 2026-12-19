@@ -43,6 +43,7 @@ book:
         - tutorials/flour-fill-inference.qmd
     - part: "Materials"
       chapters:
+        - tutorials/likelihood-practice.qmd
         - materials/flour-fill-inference/from-sampling-to-testing.ipynb
     - part: "Supplementary Material"
       chapters:

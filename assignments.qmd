@@ -15,6 +15,8 @@ Submission instructions will be announced separately.
 
 [HW1 Practice](homeworks/hw1-practice.pdf): random variables and distributions (PDF) contains six exercises on probability objects, discrete PMFs, continuous PDFs, CDFs, and finite sigma-algebras. Worked solutions begin on page 4, after all exercises, for self-checking. This is optional practice.
 
+[Maximum Likelihood Practice](tutorials/likelihood-practice.qmd) works through the joint density, likelihood, and maximum likelihood estimate with worked normal, Poisson, and uniform examples, followed by two independent exercises.
+
 ## Project
 
 Project requirements, if applicable, will be announced with the assessment scheme.
