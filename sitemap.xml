@@ -2,86 +2,102 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/index.html</loc>
-    <lastmod>2026-10-03T09:11:59.980Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.137Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/course.html</loc>
-    <lastmod>2026-10-03T09:11:59.947Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.136Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/syllabus.html</loc>
-    <lastmod>2026-10-03T09:11:59.964Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.167Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/curriculum.html</loc>
-    <lastmod>2026-10-03T09:12:00.005Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.136Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/assignments.html</loc>
-    <lastmod>2026-11-24T07:51:55.799Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.136Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/modules.html</loc>
-    <lastmod>2026-11-28T09:34:19.732Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.167Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/01-probability-foundations.html</loc>
-    <lastmod>2026-10-17T04:35:01.760Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.167Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/02-random-variables.html</loc>
-    <lastmod>2026-10-31T03:42:44.926Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.168Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/02-joint-distributions-tutorial.html</loc>
-    <lastmod>2026-10-31T03:42:44.925Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.168Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/04-meeting-problem.html</loc>
-    <lastmod>2026-11-21T04:10:18.360Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.168Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/05-expectation-variance.html</loc>
-    <lastmod>2026-11-21T04:10:18.361Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.168Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/06-transformations.html</loc>
-    <lastmod>2026-11-21T04:10:18.362Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/07-multivariate-normal.html</loc>
-    <lastmod>2026-11-28T12:54:31.127Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
+  </url>
+  <url>
+    <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/flour-fill-inference.html</loc>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
+  </url>
+  <url>
+    <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/likelihood-practice.html</loc>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
+  </url>
+  <url>
+    <loc>https://acads-iit-jammu.github.io/da-f26-mtech/materials/flour-fill-inference/from-sampling-to-testing.html</loc>
+    <lastmod>2026-12-19T16:02:30.153Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/01-probability-supplement.html</loc>
-    <lastmod>2026-10-17T04:35:01.760Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.168Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/02-random-variables-supplement.html</loc>
-    <lastmod>2026-10-31T03:42:44.927Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.168Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/05-expectation-supplement.html</loc>
-    <lastmod>2026-11-14T03:48:01.985Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.168Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/06-transformations-supplement.html</loc>
-    <lastmod>2026-11-14T03:48:01.988Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/07-normal-supplement.html</loc>
-    <lastmod>2026-11-28T12:54:31.128Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/08-central-limit-theorem-proof.html</loc>
-    <lastmod>2026-11-28T01:47:57.230Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/09-fourier-laplace-probability.html</loc>
-    <lastmod>2026-11-28T12:54:31.087Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
+  </url>
+  <url>
+    <loc>https://acads-iit-jammu.github.io/da-f26-mtech/tutorials/flour-fill-inference-supplement.html</loc>
+    <lastmod>2026-12-19T16:02:30.169Z</lastmod>
   </url>
   <url>
     <loc>https://acads-iit-jammu.github.io/da-f26-mtech/resources.html</loc>
-    <lastmod>2026-10-10T23:42:12.007Z</lastmod>
+    <lastmod>2026-12-19T16:02:30.167Z</lastmod>
   </url>
 </urlset>
