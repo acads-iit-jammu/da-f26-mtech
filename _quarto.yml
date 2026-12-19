@@ -38,6 +38,12 @@ book:
         - tutorials/05-expectation-variance.qmd
         - tutorials/06-transformations.qmd
         - tutorials/07-multivariate-normal.qmd
+    - part: "Tutorial"
+      chapters:
+        - tutorials/flour-fill-inference.qmd
+    - part: "Materials"
+      chapters:
+        - materials/flour-fill-inference/from-sampling-to-testing.ipynb
     - part: "Supplementary Material"
       chapters:
         - tutorials/01-probability-supplement.qmd
@@ -47,6 +53,7 @@ book:
         - tutorials/07-normal-supplement.qmd
         - tutorials/08-central-limit-theorem-proof.qmd
         - tutorials/09-fourier-laplace-probability.qmd
+        - tutorials/flour-fill-inference-supplement.qmd
     - resources.qmd
 
 format:

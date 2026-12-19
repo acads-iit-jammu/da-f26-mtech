@@ -5,6 +5,13 @@ allocations in the [syllabus](syllabus.qmd). Lecture materials are listed under
 their syllabus module. Lecture numbering follows the course schedule; Lecture 00
 was an introductory session and is not a syllabus lecture.
 
+## Cross-module tutorial
+
+[From Sampling to Testing](tutorials/flour-fill-inference.qmd) follows a flour-bag
+audit from sampling and estimation through parametric and permutation tests,
+proportions, regression, and ANOVA. The tutorial maps its topics to the
+official modules and links to a mathematical supplement.
+
 ## 01 · Fundamentals of Probability and Random Signal Theory
 
 **Allocation:** 9 lecture hours.

@@ -1,0 +1,479 @@
+---
+title: "From Sampling to Testing"
+format:
+  html:
+    html-math-method: mathml
+    css: probability-notes.css
+---
+
+[Course modules](../modules.qmd) · [Central limit theorem](08-central-limit-theorem-proof.qmd) · [Mathematical supplement](flour-fill-inference-supplement.qmd)
+
+## Materials
+
+[Read the notebook online](../materials/flour-fill-inference/from-sampling-to-testing.html) · <a href="../materials/flour-fill-inference/from-sampling-to-testing.ipynb" download data-noresolveinput="true">Download the Jupyter notebook</a>
+
+## 1. Has the filling line drifted?
+
+A flour packing line is set to deliver 500 g of flour per bag. The production
+team must decide whether to investigate the setting after a routine audit.
+Should ten bags averaging 498 g prompt an investigation? Answering requires
+both an estimate of the line's mean and a measure of how much the sample
+average varies from audit to audit.
+
+All measurements and process assumptions in this tutorial are hypothetical.
+The 500 g setting is the benchmark for the **mean net weight**. Section 8
+asks a separate question about individual bags.
+
+By the end, you should be able to define a population and a sampling model,
+justify the sample mean as an estimator, choose and interpret a one- or
+two-sample test, and explain how the same problem extends to proportions,
+regression, and analysis of variance.
+
+### From sampling to testing · Bird's-eye view
+
+The starting point is the material already studied: random variables and
+their distributions, expectation and variance, transformations,
+independence, i.i.d. samples, and the central limit theorem. We will
+introduce the inference concepts as the audit requires them.
+
+| Step | Question in the bag audit | Mathematical object |
+|---|---|---|
+| 1. Sampling | What process are we learning about, and how do we select bags? | One-bag law $X_i\sim N(\mu,3^2)$ and an i.i.d. sampling model |
+| 2. Estimation | Which mean gives the observed weights the highest joint density? | Likelihood $L(m;x)$, maximized by $\hat\mu=\bar x$ |
+| 3. Sampling variability | How much does the estimate fluctuate between audits? | Sampling law of $\bar X$ and standard error $3/\sqrt n$ |
+| 4. Pivot | How can we measure the gap from the unknown mean on a common scale? | $(\bar X-\mu)/(3/\sqrt n)\sim N(0,1)$ |
+| 5. Testing | How unusual is the observed gap if the line is on target? | Substitute $\mu_0=500$ in the pivot and calculate a null tail probability |
+| 6. Interval estimation | Which means would pass the same two-sided test? | Invert the pivot to obtain the confidence interval |
+
+The first pass ends with the one-sample z-test and confidence interval
+in Section 3. Section 4 estimates the spread and develops the t-test.
+The remaining sections extend the audit to independent samples,
+permutation tests, regression and ANOVA, and proportions.
+
+### Connections to the official syllabus
+
+This map identifies the particular syllabus topics used or introduced here.
+Several modules contribute only a small part of their syllabus to the audit.
+
+| Module | Connection to this tutorial |
+|---|---|
+| 01 · Fundamentals of Probability and Random Signal Theory | Reuse random variables, normal laws, expectation, variance, and independence. |
+| 02 · Random Processes and Convergence | Reuse i.i.d. sampling and the CLT and connect the law of large numbers to consistency. |
+| 03 · Markov Chains and Applications | Compute the sample mean and sample variance from the descriptive-statistics topics listed in this module. |
+| 04 · Frequentist Statistics and Regression | Introduce likelihood estimation, mean squared error, consistency, and confidence intervals. Preview least-squares regression. |
+| 05 · Bayesian Statistics and Hypothesis Testing | Introduce the testing framework, parametric tests, and a nonparametric permutation test. |
+
+## 2. From a production process to a statistical model
+
+### 2.1 Population, sample, and parameter
+
+The supervisor wants to estimate the mean net weight of bags filled by line
+A during stable operation. A prespecified random audit schedule yields ten
+weights, in grams:
+
+$$
+(x_1,\ldots,x_{10})=(493,494,495,496,497,499,500,501,502,503).
+$$
+
+Model the weights from this operating regime as a **normal population**.
+Before the audit, let $X_i$ denote the weight of the $i$th sampled bag.
+Begin with the model
+
+$$
+X_1,\ldots,X_n\overset{\mathrm{i.i.d.}}{\sim}N(\mu,\sigma^2),
+\qquad
+\mu\in\mathbb R,\qquad
+\sigma=3\ \mathrm{g}\ \text{known}.
+$$
+
+The normal law describes a single bag. Independence and the common law
+specify the joint sampling model. The known spread is a stipulated
+approximation based on a stable baseline study. Here $\mu$ is a fixed
+unknown parameter and 500 g is a fixed production benchmark. Lowercase
+$x_i$ denotes an observed value of $X_i$.
+
+The audit gives these two summaries:
+
+$$
+n=10,\qquad
+\sum_i x_i=4980,\qquad
+\bar x=\frac{4980}{10}=498,\qquad
+Q=\sum_i(x_i-\bar x)^2=2(1+4+9+16+25)=110 .
+$$
+
+**Question.** Why estimate $\mu$ by 498 g, and how much would that estimate
+vary if the supervisor repeated the audit?
+
+### 2.2 Likelihood and maximum likelihood estimation
+
+By independence, the joint density is the product of the ten individual
+densities. With the observations fixed, view this product as a function
+of the candidate mean $m$:
+
+$$
+\begin{aligned}
+L(m;x)
+ &=\prod_{i=1}^n
+ \frac{1}{\sqrt{2\pi}\sigma}
+ \exp\left[-\frac{(x_i-m)^2}{2\sigma^2}\right]\\
+ &=(2\pi\sigma^2)^{-n/2}
+ \exp\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-m)^2\right].
+\end{aligned}
+$$
+
+This function is the **likelihood**. For these data, the squared residual
+sum is 110 at $m=498$ and 150 at $m=500$, so
+
+$$
+\frac{L(500;x)}{L(498;x)}
+=\exp\left[-\frac{150-110}{18}\right]\approx0.108.
+$$
+
+To find the optimum over all $m$, differentiate the log-likelihood.
+The logarithm preserves the maximizer because it is strictly increasing.
+
+$$
+\begin{aligned}
+\ell(m)
+ &= -\frac n2\log(2\pi\sigma^2)
+    -\frac{1}{2\sigma^2}\sum_i(x_i-m)^2,\\
+\ell'(m)
+ &= \frac{1}{\sigma^2}\sum_i(x_i-m)
+  = \frac{n}{\sigma^2}(\bar x-m),\\
+\ell'(m)=0 &\iff m=\bar x,
+\qquad \ell''(m)=-\frac{n}{\sigma^2}<0 .
+\end{aligned}
+$$
+
+Strict concavity gives a unique global maximum. The **maximum likelihood
+estimator** is $\hat\mu=\bar X$ and its observed **estimate** is
+$\hat\mu(x)=498$ g. The same derivative, up to a constant factor, arises
+when minimizing squared residuals in intercept-only regression.
+
+### 2.3 Sampling distribution and quality of the estimator
+
+The observed estimate is 498 g. Across repeated audits the estimator
+$\bar X$ is random. Its mean and variance follow from linearity and
+independence:
+
+$$
+E_\mu[\bar X]=\frac{n\mu}{n}=\mu,
+\qquad
+\operatorname{Var}_\mu(\bar X)
+=\frac{\sum_i\operatorname{Var}(X_i)}{n^2}
+=\frac{\sigma^2}{n}.
+$$
+
+Since independent normal variables have normal sums,
+
+$$
+\bar X\sim N\left(\mu,\frac{\sigma^2}{n}\right),
+\qquad
+\operatorname{SE}(\bar X)=\frac{3}{\sqrt{10}}\approx0.949\ \mathrm{g}.
+$$
+
+The mean squared error is
+$E_\mu[(\bar X-\mu)^2]=\operatorname{Var}_\mu(\bar X)=\sigma^2/n$
+because the bias is zero. Chebyshev's inequality gives the consistency
+calculation for any $\epsilon>0$:
+
+$$
+\Pr_\mu(|\bar X-\mu|\ge\epsilon)
+\le \frac{\sigma^2}{n\epsilon^2}\longrightarrow 0.
+$$
+
+If the single-bag population were nonnormal with finite positive variance,
+the i.i.d. CLT would give the large-sample limit
+$\sqrt n(\bar X-\mu)/\sigma\xrightarrow{d}N(0,1)$.
+For the stipulated normal population the standardized distribution is
+exact at $n=10$.
+
+## 3. From estimation to a one-sample test
+
+### 3.1 Construct a pivotal quantity
+
+If the line is on target, repeated audits are centered at 500 g with
+standard error 0.949 g. The observed mean is about 2.11 standard errors
+below that center. To decide how unusual that is, start with the
+standardized sampling distribution:
+
+$$
+Z(X,\mu)=\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)
+\qquad\text{for every }\mu\in\mathbb R.
+$$
+
+A **pivotal quantity**, or **pivot**, is a function of the data and unknown
+parameters whose sampling distribution is free of unknown parameters.
+Here $Z(X,\mu)$ contains $\mu$, but its law is the same for every $\mu$.
+Substituting the hypothesized value $\mu_0=500$ produces a computable
+**test statistic** $Z_0(X)=Z(X,500)$. Its standard normal reference law
+holds when $\mu=500$.
+
+### 3.2 Specify hypotheses and a rejection rule
+
+Either upward or downward drift matters, so write
+
+$$
+H_0:\mu=500,\qquad H_1:\mu\ne500.
+$$
+
+A **simple hypothesis** specifies a single sampling distribution.
+With known $\sigma=3$, $H_0$ is simple. The alternative is **composite**
+because it permits many means. With unknown $\sigma$, $H_0:\mu=500$
+also becomes composite.
+
+Choose significance level $\alpha=0.05$ before examining the result.
+If $\Phi$ is the standard normal CDF and $c=\Phi^{-1}(0.975)=1.96$, then
+
+$$
+\Pr_{500}(|Z_0|\ge c)=2[1-\Phi(c)]=0.05.
+$$
+
+Thus reject for $|Z_0|\ge 1.96$, or equivalently for
+$|\bar X-500|\ge 1.96(3/\sqrt{10})\approx1.86$ g. The significance level
+controls the probability of rejecting when the null holds. The
+**p-value** is the null probability of a result at least as extreme,
+in the direction or directions specified by the alternative:
+
+$$
+z_{\mathrm{obs}}=\frac{498-500}{3/\sqrt{10}}=-2.108,
+\qquad
+p=2[1-\Phi(|z_{\mathrm{obs}}|)]\approx0.0350.
+$$
+
+At 5% the audit rejects the on-target model. The estimated drift is
+$-2$ g. A one-sided question specified in advance, such as
+$H_0:\mu\ge500$ versus $H_1:\mu<500$, uses only the lower tail. Under that
+composite null, rejection is most likely at $\mu=500$, so the boundary
+calibrates the test. Here the one-sided p-value would be
+$\Phi(-2.108)\approx0.0175$.
+
+### 3.3 Invert the same pivot for a confidence interval
+
+Start with a probability statement about the random sample mean and
+rearrange the event to isolate the fixed parameter:
+
+$$
+\begin{aligned}
+0.95
+ &=\Pr_\mu\left(-1.96\le
+     \frac{\bar X-\mu}{\sigma/\sqrt n}\le1.96\right)\\
+ &=\Pr_\mu\left(\bar X-1.96\frac{\sigma}{\sqrt n}
+      \le\mu\le
+      \bar X+1.96\frac{\sigma}{\sqrt n}\right).
+\end{aligned}
+$$
+
+The observed 95% interval is
+$498\pm1.96(3/\sqrt{10})=[496.14,499.86]$ g. The 500 g target lies
+outside it, matching the two-sided 5% test decision. Under repeated
+sampling, 95% of intervals constructed this way contain $\mu$.
+
+## 4. Estimate the spread and derive the one-sample t-test
+
+Suppose the supervisor has no stable baseline estimate of $\sigma$.
+The audit still gives $\bar x=498$ g and $Q=110$ g². If both parameters
+are fitted by likelihood, write $v=\sigma^2$. The mean optimizer remains
+$\bar x$ for every fixed $v>0$. The profile log-likelihood and derivative are
+
+$$
+\ell(\bar x,v)=-\frac n2\log(2\pi v)-\frac{Q}{2v},
+\qquad
+\frac{\partial\ell(\bar x,v)}{\partial v}=\frac{Q-nv}{2v^2}.
+$$
+
+For $Q>0$ the derivative changes from positive to negative at $Q/n$,
+so the variance MLE is $\hat v_{\mathrm{ML}}=110/10=11$ g².
+For Student's pivot use the sample variance
+$S^2=(n-1)^{-1}\sum_i(X_i-\bar X)^2$, which is unbiased for $\sigma^2$.
+Here $s^2=110/9=12.22$ g².
+
+### 4.1 A pivot with a random denominator
+
+The normal sampling model gives
+$U=(n-1)S^2/\sigma^2\sim\chi^2_{n-1}$ independently of
+$Z(X,\mu)=(\bar X-\mu)/(\sigma/\sqrt n)$. Dividing by
+$\sqrt{U/(n-1)}$ cancels $\sigma$:
+
+$$
+T(X,\mu)
+=\frac{Z(X,\mu)}{\sqrt{U/(n-1)}}
+=\frac{\bar X-\mu}{S/\sqrt n}
+\sim t_{n-1}.
+$$
+
+This second pivot has a reference distribution free of both $\mu$ and
+$\sigma$. The [supplement](flour-fill-inference-supplement.qmd) derives
+the chi-square law and independence using an orthogonal change of coordinates.
+
+### 4.2 Test and interval
+
+Substitute the benchmark in the pivot and evaluate the observed statistic:
+
+$$
+s/\sqrt n=\sqrt{110/90}\approx1.106\ \mathrm{g},
+\qquad
+t_{\mathrm{obs}}=\frac{498-500}{\sqrt{110/90}}\approx-1.81,
+\qquad
+p=2\Pr(t_9\ge|t_{\mathrm{obs}}|)\approx0.10 .
+$$
+
+At 5% the audit does not reject. The 95% interval is
+$498\pm2.262(1.106)=[495.50,500.50]$ g. Both the estimated standard error
+and the reference cutoff are larger in this audit than in the known-spread
+calculation.
+
+**Stopping point.** Given just the sampling model and the ten weights,
+reconstruct the likelihood, the estimator, the sampling distribution,
+the pivot, and the test statistic in that order.
+
+## 5. Two independent production lines
+
+The team samples ten bags independently from line B under comparable
+operating conditions. Its observed mean is 502 g and its sample standard
+deviation is 4 g. The difference $\bar x_B-\bar x_A=4$ g estimates
+$\Delta=\mu_B-\mu_A$. The question is whether line means differ, so test
+$H_0:\Delta=0$ against $H_1:\Delta\ne 0$.
+
+### 5.1 Known spreads
+
+Define $D=\bar X_B-\bar X_A$. Under independent normal samples,
+$E[D]=\Delta$ and $\operatorname{Var}(D)=V=\sigma_A^2/n_A+\sigma_B^2/n_B$.
+The variance adds because the samples are independent. The exact sampling
+law and pivot are
+
+$$
+D\sim N(\Delta,V),
+\qquad
+Z(X,\Delta)=\frac{D-\Delta}{\sqrt V}\sim N(0,1).
+$$
+
+Treat the process standard deviations as 3 g on A and 4 g on B. Substitute
+$\Delta_0=0$ in the pivot:
+
+$$
+\sqrt V=\sqrt{3^2/10+4^2/10}=1.581,\qquad
+z_{\mathrm{obs}}=\frac{4}{1.581}=2.53,\qquad
+p\approx0.011.
+$$
+
+Inverting the pivot gives $4\pm1.96(1.581)=[0.90,7.10]$ g.
+
+### 5.2 Unknown spreads
+
+Replace each population variance by its own sample variance. The
+standardized difference is calibrated approximately by Welch's
+$t$ distribution:
+
+$$
+T_W(X,\Delta)=\frac{D-\Delta}{\sqrt{v_A+v_B}},
+\quad v_j=\frac{S_j^2}{n_j},
+\qquad
+\nu=\frac{(v_A+v_B)^2}{v_A^2/(n_A-1)+v_B^2/(n_B-1)}.
+$$
+
+For these data, $v_A=110/90$, $v_B=16/10$, and
+
+$$
+\sqrt{v_A+v_B}=1.680,\quad
+t_{\mathrm{obs}}=\frac{4}{1.680}=2.38,\quad
+\nu\approx17.68,\quad p\approx0.029.
+$$
+
+The 95% interval is approximately $4\pm2.10(1.680)=[0.47,7.53]$ g.
+The [supplement](flour-fill-inference-supplement.qmd#welchs-approximation)
+derives the degrees-of-freedom formula by matching moments.
+
+Both calculations reject at 5% under their respective assumptions.
+The estimated difference describes the lines under the audited conditions.
+If each observation on A is deliberately matched to one on B, the analysis
+should use the paired differences and account for the matched design.
+
+## 6. A nonparametric comparison by permutation
+
+Suppose the team can randomly assign six comparable production runs,
+three each, to settings A and B, collecting one bag per run. In a small
+hypothetical trial, A yields $496,497,498$ g and B yields $501,502,503$ g.
+The mean difference is $502-497=5$ g.
+
+Under the sharp null that changing the setting would change no run's
+weight, the same six weights would be observed under every assignment.
+The randomization makes each of the $\binom{6}{3}=20$ assignments equally
+likely. For each assignment, calculate the signed difference of group means.
+Only the observed grouping and its reverse attain an absolute difference
+of at least 5 g. The exact two-sided permutation p-value is $2/20=0.10$.
+Even the most extreme grouping supplies limited evidence with this design.
+
+A **permutation test** obtains its reference distribution by rearranging
+labels according to the design or a justified exchangeability assumption.
+It is nonparametric here because the calculation requires no normal model
+for the measurements. For two independent observational samples, raw label
+permutation is exact under identical population distributions. Equality of
+means alone can allow different spreads and does not ensure exchangeability.
+
+## 7. From two lines to regression and ANOVA
+
+Coding line B as $1$ and line A as $0$ gives the regression
+$X_i=\beta_0+\beta_1 I\{\text{line B}\}+\varepsilon_i$. Least squares
+fits the two group means, so $\hat\beta_0=498$ g and
+$\hat\beta_1=502-498=4$ g. The usual equal-variance regression t-test
+matches the pooled two-sample t-test under its assumptions.
+
+Suppose a third line C has ten bags averaging 500 g with a sample standard
+deviation of 3 g. The fitted coefficients with A as reference are 498 g
+for the intercept, 4 g for the B indicator, and 2 g for the C indicator.
+The group means give a grand mean of 500 g. The between-line sum of squares
+is $10[(498-500)^2+(502-500)^2+(500-500)^2]=80$ g².
+The within-line sum of squares is $110+9(16)+9(9)=335$ g².
+
+One-way **analysis of variance** (ANOVA) tests whether all group means are
+equal by comparing the intercept-only regression with the regression
+containing the line indicators. Here $F=(80/2)/(335/27)=3.22$.
+Under independent normal errors with a common variance and equal group
+means, the statistic has an $F_{2,27}$ distribution. The 5% critical value
+is about 3.35, so the omnibus test does not reject. Its null and reference
+distribution differ from those of the earlier A-versus-B Welch test.
+
+## 8. Change the outcome to a proportion
+
+Suppose the team monitors the fraction of bags below an internal cutoff of
+495 g. The audit now records $Y_i=I\{X_i<495\}$. Its population mean
+$p=E[Y_i]$ is the underfill probability. The sample proportion estimates
+$p$. The mean net weight and the underfill rate are separate process
+quantities because spread and distribution shape also affect the rate.
+
+In a larger hypothetical audit, 32 of 200 independent bags fall below
+the cutoff. Against a stipulated reference rate of 10%, the one-sample
+proportion z statistic is
+$(0.16-0.10)/\sqrt{0.10(0.90)/200}=2.83$. It uses the approximate
+normal null distribution of the sample proportion. If a separate
+200-bag audit on B finds 16 underfilled bags, the pooled estimate under
+equal rates is $48/400=0.12$, and the two-sample z statistic is
+$(0.16-0.08)/\sqrt{0.12(0.88)(1/200+1/200)}=2.46$.
+Both exceed 1.96 in absolute value. Check the expected counts before using
+these approximations. For a small one-sample audit, the binomial null
+distribution gives a direct calculation.
+
+## Independent practice
+
+1. During a second audit, 25 independent bags average 499 g. Under a
+   normal model with known spread 3 g, test for two-sided drift at 5% and
+   construct a 95% confidence interval.
+2. Repeat the analysis with an unknown process spread and a sample standard
+   deviation of 4 g. State the reference distribution and explain how the
+   decision changes.
+3. Independent audits of lines D and E give $(n,\bar x,s)=(12,499,3)$ and
+   $(15,502,5)$, respectively. Compute the difference, standard error,
+   and Welch statistic for E minus D. State the equal-means null.
+4. Four comparable production runs are randomly allocated two per setting.
+   Setting A gives $496,498$ g and setting B gives $500,502$ g.
+   Enumerate the assignments and compute the exact two-sided permutation
+   p-value using the difference in means.
+
+5. For three audit weights $496,498,502$ g, write the normal
+   log-likelihood with known $\sigma=3$ g. Differentiate with respect to
+   the candidate mean and locate the maximum. Then estimate $\sigma^2$
+   by likelihood and compare the result with the sample variance.
+6. With known $\sigma=3$ g and $n=25$, derive the rejection region in
+   grams for the lower-tailed 5% test of $H_0:\mu\ge500$. Determine
+   whether $\bar x=499$ falls in the rejection region.

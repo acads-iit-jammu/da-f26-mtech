@@ -1,0 +1,65 @@
+---
+title: "The 500 g Question · Mathematical Supplement"
+format:
+  html:
+    html-math-method: mathml
+    css: probability-notes.css
+---
+
+[Main tutorial](flour-fill-inference.qmd)
+
+## Normal sampling and the Student reference distribution
+
+Let the $X_i$ be i.i.d. $N(\mu,\sigma^2)$ with $\sigma>0$ and $n\ge 2$.
+Apply an orthogonal change of coordinates to the standardized vector
+$(X-\mu\mathbf 1)/\sigma$ with first row $\mathbf 1^\top/\sqrt n$.
+Its coordinates are independent standard normals because the transformed
+vector remains jointly normal with identity covariance. The first
+coordinate is $Z=\sqrt n(\bar X-\mu)/\sigma$. The squared norm of the
+remaining coordinates is $U=\sum_i(X_i-\bar X)^2/\sigma^2$, so
+$U\sim\chi^2_{n-1}$ independently of $Z$. Therefore
+$Z/\sqrt{U/(n-1)}=(\bar X-\mu)/(S/\sqrt n)$ has the $t_{n-1}$ law.
+
+With a known spread, the standardized mean itself is used. Let $c$ be the
+upper $1-\alpha/2$ quantile of its reference distribution. Solving
+$|(\bar X-\mu)/\operatorname{SE}|\le  c$ for $\mu$ gives the two-sided
+confidence interval. Testing a particular target uses the same inequality
+with the target in place of $\mu$. The same inversion applies to the
+Student statistic with the estimated standard error.
+
+## Welch's approximation
+
+For independent normal samples, put $a_j=\sigma_j^2/n_j$ and
+$V_j=S_j^2/n_j$ for $j=A,B$. Then
+$V_j/a_j\sim\chi^2_{n_j-1}/(n_j-1)$. The sum $V_A+V_B$ has mean
+$a_A+a_B$ and variance $2[a_A^2/(n_A-1)+a_B^2/(n_B-1)]$.
+Approximating the sum by a scaled chi-square with these two moments and
+substituting the observed $v_j=s_j^2/n_j$ gives
+$$
+\nu \approx
+\frac{(v_A+v_B)^2}{v_A^2/(n_A-1)+v_B^2/(n_B-1)}.
+$$
+The estimated variance in the denominator is independent of the normal
+difference in sample means. The resulting Welch reference distribution is
+generally approximate. A sample with fewer than two observations cannot
+supply the usual sample variance for this procedure.
+
+## ANOVA as a nested regression comparison
+
+With $k$ groups and $N>k$ independent normal observations sharing a
+positive variance, the intercept-only and group-means regressions are
+nested. Under the equal-means null, the projections onto the added
+$k-1$ directions and the $N-k$ residual directions are orthogonal
+projections of the normal error vector. After scaling by the common
+variance their squared norms are independent chi-square variables with
+the corresponding dimensions as degrees of freedom. Taking their
+ratio after dividing by those dimensions gives the $F_{k-1,N-k}$
+reference distribution used in the main tutorial.
+
+## Further practice
+
+1. Express the sample variance of the ten line A observations in terms of
+   the squared norm of the residual projection. Identify the dimension of
+   the residual subspace.
+2. Show that Welch's degrees-of-freedom expression gives $2(n-1)$ when
+   samples have the same size $n$ and the observed variances are equal.
